@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://goodhopetechnologies.com/questhold/img/og_questhold.jpg">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon_48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/die_brass.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -247,17 +248,136 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
 .band{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;margin-top:28px}
 .band img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 @media (max-width:900px){.split,.band{grid-template-columns:1fr}.device{max-width:300px}}
+
+/* ===== added 2026-12-09 (optional release changes) ===== */
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--bone);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--gold);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;margin-inline:-16px;padding:8px 16px;background:rgba(20,16,28,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(61,50,73,.8)}
+.topbar .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--sand);font-family:var(--head);font-weight:700;font-size:16.5px;letter-spacing:.04em}
+.topbar .brand img{width:30px;height:30px;border-radius:7px}
+.topbar nav{display:flex;align-items:center;gap:20px;font-size:15px}
+.topbar nav a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.topbar nav a:hover{color:var(--sand)}
+.topbar nav a.get{color:var(--ink);background:var(--gold);padding:0 16px;border-radius:999px;font-weight:700}
+.topbar nav a.get:hover{background:var(--bone);color:var(--ink)}
+@media (max-width:760px){.topbar nav .opt{display:none}}
+.reassure{margin-top:14px;font-size:14.5px;color:var(--muted)}
+.reassure b{color:var(--sand);font-weight:500}
+.hero .badges{margin-top:22px}
+/* what makes it different */
+.diff{padding-block:8px 52px;border-top:0}
+.diff h2{font-size:clamp(22px,2.6vw,28px)}
+.diff3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.df{border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(180deg,rgba(42,34,54,.8),rgba(30,24,40,.8))}
+.df svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.df h3{font-family:var(--head);font-size:19px;color:var(--sand);margin-top:10px;letter-spacing:.02em}
+.df p{font-family:var(--body);font-size:16.5px;color:var(--muted);margin-top:6px}
+/* the table: three steps, a device, points */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0 0;padding:0;list-style:none;counter-reset:s}
+.how li{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px 64px;background:var(--dusk);counter-increment:s}
+.how li::before{content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:700;color:var(--ink);background:var(--gold)}
+.how b{display:block;font-family:var(--head);font-size:17.5px;color:var(--sand);letter-spacing:.02em}
+.how span{font-family:var(--body);font-size:16px;color:var(--muted)}
+.stage{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:44px;align-items:center;margin-top:36px}
+.seats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.seat{font-size:13.5px;border-radius:999px;padding:5px 12px;border:1px solid var(--line);background:var(--dusk2);color:var(--sand)}
+.seat.you{border-color:var(--ember);color:var(--ember)}
+.seat.ai{border-style:dashed;color:var(--muted)}
+/* screenshot slots: tools/place_shots.py swaps each for the release build's screenshot */
+.device{width:100%}
+.slot .in{aspect-ratio:9/16;border-radius:28px;border:1.5px dashed rgba(227,194,110,.45);background:radial-gradient(70% 50% at 50% 40%, rgba(224,120,74,.18), transparent 70%),var(--dusk);display:grid;place-items:center;align-content:center;gap:14px;padding:20px;text-align:center}
+.slot .in img{width:56%;height:auto;border-radius:0;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.slot .in p{font-family:var(--body);font-size:16px;color:var(--sand);max-width:22ch}
+.slot .in small{font-family:var(--ui);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+/* dice additions */
+.dicegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dc{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:linear-gradient(180deg,var(--dusk) 0%,#191422 100%)}
+.dc svg{width:32px;height:32px;stroke:var(--ember);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dc h3{font-family:var(--head);font-size:18px;color:var(--sand);letter-spacing:.02em;margin-top:8px}
+.dc p{font-family:var(--body);font-size:16px;color:var(--muted);margin-top:6px}
+.record{margin-top:28px;border:1px solid rgba(227,194,110,.5);border-radius:18px;padding:24px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:radial-gradient(70% 140% at 0% 50%, rgba(227,194,110,.16), transparent 70%), var(--dusk)}
+.record svg{width:60px;height:60px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.record h3{font-family:var(--head);font-size:clamp(20px,2.4vw,25px);color:var(--bone)}
+.record p{font-family:var(--body);font-size:17px;color:var(--muted);margin-top:6px}
+@media (min-width:901px){.grid .card.wide{grid-column:1/-1}}
+/* free and pro additions */
+.isnt{margin-top:16px;font-family:var(--ui);font-size:15px;letter-spacing:.02em;color:var(--sand);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 8px}
+.fair{margin-top:16px;font-family:var(--body);font-size:16.5px;color:var(--muted);max-width:70ch}
+.fair b{color:var(--sand);font-weight:500}
+.trialnote b{color:var(--gold);font-weight:500}
+/* questions */
+.faq{margin-top:26px;display:grid;gap:10px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--dusk)}
+.faq summary{cursor:pointer;list-style:none;padding:15px 48px 15px 18px;font-family:var(--head);font-size:17px;color:var(--sand);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:var(--ui);font-size:24px;line-height:1;color:var(--gold)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details > div{padding:0 18px 18px;font-family:var(--body);font-size:16.5px;color:var(--muted);display:grid;gap:10px}
+.faq details > div b{color:var(--sand);font-weight:500}
+/* last call */
+.finale{text-align:center;display:grid;justify-items:center}
+.finale > img{display:block;width:100%;max-width:880px;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.finale h2{margin-top:30px}
+.finale .sub{margin-inline:auto}
+.finale .stores{justify-content:center}
+/* footer links */
+footer .flinks{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px;width:100%}
+footer .flinks a{color:var(--gold);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer .flinks a:hover{text-decoration:underline}
+/* the store bar on phones, once the stores are live */
+.dock{display:none}
+@media (max-width:700px){
+  body[data-launch="live"]{padding-bottom:150px}
+  body[data-launch="live"] .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:12;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,16,28,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .dock a{flex:1;max-width:220px;min-height:46px;display:grid;place-items:center;border-radius:12px;font-weight:700;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,#F6D27F,#E0A84E)}
+}
+@media (max-width:900px){
+  .diff3,.how{grid-template-columns:1fr}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .stage .device{max-width:300px}
+}
+@media (max-width:560px){
+  .dicegrid{grid-template-columns:1fr}
+  .record{grid-template-columns:1fr;padding:22px}
+}
 </style>
 </head>
 <body data-launch="soon">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="#main" aria-label="QuestHold AI, back to the top"><img src="img/icon_96.webp" width="96" height="96" alt="">QuestHold AI</a>
+    <nav aria-label="On this page">
+      <a class="opt" href="#table">Friends</a>
+      <a class="opt" href="#dice">Dice</a>
+      <a class="opt" href="#free">Free and Pro</a>
+      <a class="opt" href="#faq">Questions</a>
+      <a class="get" href="#get"><span class="soon-only">Coming soon</span><span class="live-only">Get it</span></a>
+    </nav>
+  </div>
+</header>
 <div class="wrap">
+<main id="main">
 
-<header class="hero">
+<div class="hero">
+<!--slot:hero_table_photo  A photo or short muted loop of friends at one real table, each on their own phone, could replace the dice below on wide screens. None exists yet: never a composite.-->
   <div>
     <div class="kicker">Android · iPhone · iPad</div>
     <h1>QuestHold AI</h1>
     <p class="tag">Gather your friends around one table, or play it all solo. The Game Master is on your phone, and every one of you rolls your own die.</p>
     <p class="lede">Tell the Game Master the story you want. QuestHold builds a world from your words, with its own places, people, factions, dangers and vocabulary, then tells it with you, turn by turn, like a great tabletop Game Master. Each friend plays their own hero from their own phone. No two worlds are ever the same.</p>
+    <div class="stores">
+      <a class="store live-only" href="https://play.google.com/store/apps/details?id=com.goodhopetechnologies.questhold_ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><small>Android phones and tablets</small><b>Google Play</b></span></a>
+      <a class="store live-only" href="https://apps.apple.com/app/id6828906529"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>iPhone and iPad</small><b>App Store</b></span></a>
+      <span class="store soon soon-only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><small>Coming soon to</small><b>Google Play</b></span></span>
+      <span class="store soon soon-only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>Coming soon to</small><b>the App Store</b></span></span>
+    </div>
+    <p class="reassure"><b>Free to play</b> · Pay once for Pro · No account · No ads</p>
     <div class="badges">
       <span class="badge"><b>Friends</b> at one table</span>
       <span class="badge">Great <b>solo</b> too</span>
@@ -267,19 +387,90 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
       <span class="badge"><b>On your phone</b>, offline</span>
       <span class="badge"><b>Pay once</b>, no account, no ads</span>
     </div>
-    <div class="stores">
-      <a class="store live-only" href="https://play.google.com/store/apps/details?id=com.goodhopetechnologies.questhold_ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><small>Android phones and tablets</small><b>Google Play</b></span></a>
-      <a class="store live-only" href="https://apps.apple.com/app/id6828906529"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>iPhone and iPad</small><b>App Store</b></span></a>
-      <span class="store soon soon-only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><small>Coming soon to</small><b>Google Play</b></span></span>
-      <span class="store soon soon-only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>Coming soon to</small><b>the App Store</b></span></span>
-    </div>
   </div>
   <div class="dice-hero" role="img" aria-label="Three of QuestHold's 3D d20s: brass, crystal and lacquer, rendered by the app">
     <img class="d2" src="img/die_crystal.webp" width="410" height="410" alt="">
     <img class="d3" src="img/die_lacquer.webp" width="410" height="410" alt="">
     <img class="d1" src="img/die_brass.webp" width="410" height="410" alt="">
   </div>
-</header>
+</div>
+
+<section class="diff" aria-labelledby="diff-h">
+  <h2 id="diff-h">What makes QuestHold different</h2>
+  <div class="diff3">
+    <div class="df"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="5" height="9" rx="1.2"/><rect x="9.5" y="6" width="5" height="12" rx="1.2"/><rect x="16" y="9" width="5" height="9" rx="1.2"/><path d="M2 21h20"/></svg><h3>One table, every phone</h3><p>Each friend plays their own hero on their own phone, together in the same room. Friends need no AI download of their own and never need Pro.</p></div>
+    <div class="df"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m12 2v20M3 7l9 5 9-5"/></svg><h3>You roll every die</h3><p>The game never rolls for you, and the story can't change what you rolled: every result is saved before the Game Master tells what happens.</p></div>
+    <div class="df"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><path d="M9.5 9.5 12 12l2.5-2.5"/><path d="M12 6v6"/></svg><h3>On your phone, paid once</h3><p>The story needs no internet and no account. Free to play, with up to 100 turns a day; Pro is one purchase, never a subscription.</p></div>
+  </div>
+</section>
+
+<section id="table">
+  <div class="eyebrow">Built for the table</div>
+  <h2>One story at one table, with everyone on their own phone.</h2>
+  <p class="sub">Game night with no screen to pass around. One phone runs the Game Master; your friends join from their own phones or tablets, each plays their own hero and rolls their own die, and the story answers all of you.</p>
+  <ol class="how">
+    <li><b>Start a world</b><span>Tell the Game Master the story you want, in a line, a few paragraphs or a photo, or take one of more than 2,000 sparks.</span></li>
+    <li><b>Friends scan to join</b><span>They scan your table's QR code, on the same Wi-Fi or your hotspot. No AI download of their own.</span></li>
+    <li><b>Everyone plays</b><span>Each friend says or types what their hero does and rolls their own die, and every roll lands in the same story.</span></li>
+  </ol>
+  <div class="stage">
+<!--shot:00_friends_table-->
+    <figure class="device slot" data-shot="00_friends_table" data-alt="A friend's phone at the table: their own hero in a seat beside the host's hero, under the Game Master's latest passage." data-cap="A friend's phone at the table.">
+      <div class="in"><img src="img/die_pearl.webp" width="410" height="410" alt=""><p>A friend's phone at the table: their own hero, their own seat, the same story.</p><small>Screenshot from the release build</small></div>
+    </figure>
+<!--/shot:00_friends_table-->
+    <div class="points">
+      <div class="point"><h3>Play together</h3><p>Friends scan your table's QR code and join your world from their own phones or tablets, on the same Wi-Fi or your hotspot, with no AI download of their own. Each plays their own hero and rolls their own die. Plan rounds together, and split up when the story calls for it.</p></div>
+      <div class="point"><h3>Short a player? A companion takes the seat.</h3><p>AI companions travel at your side and take the seats your friends leave open. When a friend sits down, a companion steps aside in the story; when that friend can't come, the companion takes their seat again for the night.</p>
+        <div class="seats" aria-hidden="true"><span class="seat you">You</span><span class="seat">Friend</span><span class="seat">Friend</span><span class="seat ai">Companion</span></div></div>
+      <div class="point"><h3>Friends never need Pro</h3><p>On Free, your table seats you and up to 2 friends, and each friend adds 50 turns for the table. With Pro, up to 6 heroes sit at your table. A phone too small to run the Game Master can still join, and downloads nothing.</p></div>
+      <div class="point"><h3>Great solo too</h3><p>Alone tonight? Your companions travel at your side, and the same world waits for your friends next time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dice">
+  <div class="eyebrow">Dice worth holding</div>
+  <h2>The AI tells the story. Your dice decide what happens.</h2>
+  <div class="turn">
+    <div class="materials" role="list" aria-label="Some of the dice materials">
+      <figure role="listitem"><img src="img/die_bone.webp" width="410" height="410" loading="lazy" alt="A bone D20"><figcaption>Bone</figcaption></figure>
+      <figure role="listitem"><img src="img/die_brass.webp" width="410" height="410" loading="lazy" alt="A brass D20"><figcaption>Brass</figcaption></figure>
+      <figure role="listitem"><img src="img/die_obsidian.webp" width="410" height="410" loading="lazy" alt="An obsidian D20"><figcaption>Obsidian</figcaption></figure>
+      <figure role="listitem"><img src="img/die_lacquer.webp" width="410" height="410" loading="lazy" alt="A lacquer D20"><figcaption>Lacquer</figcaption></figure>
+      <figure role="listitem"><img src="img/die_crystal.webp" width="410" height="410" loading="lazy" alt="A crystal D20"><figcaption>Crystal</figcaption></figure>
+      <figure role="listitem"><img src="img/die_pearl.webp" width="410" height="410" loading="lazy" alt="A pearl D20"><figcaption>Pearl</figcaption></figure>
+      <figure role="listitem"><img src="img/die_ice.webp" width="410" height="410" loading="lazy" alt="An ice D20"><figcaption>Ice</figcaption></figure>
+      <figure role="listitem"><img src="img/die_resin.webp" width="410" height="410" loading="lazy" alt="A resin D20"><figcaption>Resin</figcaption></figure>
+      <figure role="listitem"><img src="img/die_glass.webp" width="410" height="410" loading="lazy" alt="A glass D20"><figcaption>Glass</figcaption></figure>
+    </div>
+    <div class="points">
+      <div class="point"><h3>You roll every die</h3><p>When a move is risky, a real 3D D20 lands in the story, carved from your world's own material: bone, brass, crystal, lacquer, ice and more, each catching the light like the real thing. Swipe it or shake your phone and watch it tumble. Rather roll your own? Type the number it shows, or connect a Pixels smart die. The game never rolls for you, and every result is saved before the story is told.</p></div>
+      <div class="point"><h3>Rules run by the game, not the AI</h3><p>Every hit, price, door and odds is decided by the game's own rules. The AI can't fudge a roll or forget your gold, and what you see on screen is never taken back.</p></div>
+      <div class="point"><h3>Faces, names and voices</h3><p>Everyone who speaks shows their face and name, and talks in a voice of their own. Tap a name to see who they are. Out of ideas? The ideas button offers moves that matter, with their odds in plain words.</p></div>
+    </div>
+  </div>
+  <div class="stage" style="margin-top:44px">
+<!--shot:02_shake_roll-->
+    <figure class="device slot" data-shot="02_shake_roll" data-alt="Shake to roll: the D20 tumbling on QuestHold's 3D dice tray while the phone shakes." data-cap="Shake to roll.">
+      <div class="in"><img src="img/die_obsidian.webp" width="410" height="410" alt=""><p>The D20 tumbling on the 3D tray as you shake your phone.</p><small>Screenshot from the release build</small></div>
+    </figure>
+<!--/shot:02_shake_roll-->
+    <div class="dicegrid">
+      <div class="dc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21c4-2 7-6 8.5-11"/><path d="m8.5 9.5 3 .5.8-3"/><path d="m17 3 4 2.3v4.6L17 12.2l-4-2.3V5.3z"/></svg><h3>Flick it</h3><p>Pick the die up and flick it across a 3D tray. It flies with your flick's speed and direction, tumbles over its edges, bounces off the walls and the other die, slows on the felt and lands.</p></div>
+      <div class="dc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4.5 8c-1 2.5-1 5.5 0 8M19.5 8c1 2.5 1 5.5 0 8"/></svg><h3>Shake it</h3><p>Shake your phone like dice in a closed hand. You hear them rattle and knock the walls, and when you stop, they fly. On from the start, with a switch in Settings.</p></div>
+      <div class="dc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m12 2v20M3 7l9 5 9-5"/></svg><h3>A die for every world</h3><p>Each campaign gets its own D20: bone, brass, glass, lacquer, wood, stone, crystal, ice, pearl, obsidian, enamel or resin, in your world's colors, with its grain, brushed metal or inner light. Turn it with a finger in Settings, under Dice.</p></div>
+      <div class="dc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><h3>Your own dice, out loud</h3><p>Tap the number your real die shows or say it aloud. Connect a Pixels die and the tray's die tumbles with it and lands on the same face. Advantage and disadvantage roll two, and at a shared table every friend rolls their own.</p></div>
+    </div>
+  </div>
+  <div class="record">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h28l8 8v40H14z"/><path d="M42 8v8h8"/><path d="M22 26h20M22 34h20M22 42h12"/><circle cx="44" cy="46" r="7"/><path d="m41 46 2 2 4-4"/></svg>
+    <div>
+      <h3>The Dice Record: proof the story never changes your dice.</h3>
+      <p>Every roll is saved before the Game Master tells what happens, and nothing writes it again. Tap any roll in the story to open its record. "Tell it again" retells the words, never the dice.</p>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="eyebrow">Any world you can imagine</div>
@@ -304,29 +495,6 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
     <div class="step"><b>Found in play</b><span>Whatever you leave open, play fills in. The people you meet ask your name and how you look, and your words are kept as you said them. Your calling grows from what you do and how your dice fall: befriend a creature and you may become a Tamer, with that animal at your side. Your first story teaches you one short tip at a time, and then a card says <span style="color:var(--gold)">This is you</span>, ready to share.</span></div>
   </div>
 
-  </div>
-</section>
-
-<section>
-  <div class="eyebrow">Dice worth holding</div>
-  <h2>The AI tells the story. Your dice decide what happens.</h2>
-  <div class="turn">
-    <div class="materials" role="list" aria-label="Some of the dice materials">
-      <figure role="listitem"><img src="img/die_bone.webp" width="410" height="410" loading="lazy" alt="A bone D20"><figcaption>Bone</figcaption></figure>
-      <figure role="listitem"><img src="img/die_brass.webp" width="410" height="410" loading="lazy" alt="A brass D20"><figcaption>Brass</figcaption></figure>
-      <figure role="listitem"><img src="img/die_obsidian.webp" width="410" height="410" loading="lazy" alt="An obsidian D20"><figcaption>Obsidian</figcaption></figure>
-      <figure role="listitem"><img src="img/die_lacquer.webp" width="410" height="410" loading="lazy" alt="A lacquer D20"><figcaption>Lacquer</figcaption></figure>
-      <figure role="listitem"><img src="img/die_crystal.webp" width="410" height="410" loading="lazy" alt="A crystal D20"><figcaption>Crystal</figcaption></figure>
-      <figure role="listitem"><img src="img/die_pearl.webp" width="410" height="410" loading="lazy" alt="A pearl D20"><figcaption>Pearl</figcaption></figure>
-      <figure role="listitem"><img src="img/die_ice.webp" width="410" height="410" loading="lazy" alt="An ice D20"><figcaption>Ice</figcaption></figure>
-      <figure role="listitem"><img src="img/die_resin.webp" width="410" height="410" loading="lazy" alt="A resin D20"><figcaption>Resin</figcaption></figure>
-      <figure role="listitem"><img src="img/die_glass.webp" width="410" height="410" loading="lazy" alt="A glass D20"><figcaption>Glass</figcaption></figure>
-    </div>
-    <div class="points">
-      <div class="point"><h3>You roll every die</h3><p>When a move is risky, a real 3D D20 lands in the story, carved from your world's own material: bone, brass, crystal, lacquer, ice and more, each catching the light like the real thing. Swipe it or shake your phone and watch it tumble. Rather roll your own? Type the number it shows, or connect a Pixels smart die. The game never rolls for you, and every result is saved before the story is told.</p></div>
-      <div class="point"><h3>Rules run by the game, not the AI</h3><p>Every hit, price, door and odds is decided by the game's own rules. The AI can't fudge a roll or forget your gold, and what you see on screen is never taken back.</p></div>
-      <div class="point"><h3>Faces, names and voices</h3><p>Everyone who speaks shows their face and name, and talks in a voice of their own. Tap a name to see who they are. Out of ideas? The ideas button offers moves that matter, with their odds in plain words.</p></div>
-    </div>
   </div>
 </section>
 
@@ -375,8 +543,6 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
   <div class="eyebrow">Everything a world needs</div>
   <h2>A whole tabletop game in your hand.</h2>
   <div class="grid">
-    <div class="card"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M10 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/></svg><h3>Play together</h3><p>Friends scan your table's QR code and join your world from their own phones or tablets, on the same Wi-Fi or your hotspot, with no AI download of their own. Each plays their own hero and rolls their own die. Plan rounds together, and split up when the story calls for it.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><path d="M17 11v6M14 14h6"/></svg><h3>Companions fill the seats</h3><p>AI companions travel at your side and take the seats your friends leave open. When a friend sits down, a companion steps aside in the story; when that friend can't come, the companion takes their seat again for the night.</p></div>
     <div class="card"><svg viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 1 0 10a5 5 0 0 1 0-10"/><path d="M12 3a5 5 0 0 0 0 10"/><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6"/></svg><h3>One hero, two forms</h3><p>Be a dragon who walks as a woman, a werewolf, a selkie, or a druid who runs as a wolf. Change your body: gear it can't wear melds into it, and your skills and powers stay yours. Bitten in a zombie world? Fight the fever off, seek a cure, or let it take you and play on as one of them.</p></div>
     <div class="card"><svg viewBox="0 0 24 24"><path d="M4 17h2l2-5h6l2 5h4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M10 12V8h4"/></svg><h3>Pets, mounts and vehicles</h3><p>Name a pet that sniffs out a trail, scouts ahead or speaks up for you, and it talks only if you say it can. Ride a horse, drive a car, sail a ship or fly a starship: long roads take fewer days, friends ride along, your pack grows, and your ride plays its own card in a chase. Upgrade it to go faster, carry more or take a beating.</p></div>
     <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>A hero you can see</h3><p>See your hero head to toe in 3D, dressed the way you described them, in the gear they wear, with scars earned the hard way and the years passing. Turn them with a finger. Every person, creature, mount and place is in 3D too, and no two people in a world look alike. A gallery keeps every look.</p></div>
@@ -386,7 +552,7 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
     <div class="card"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Your story, your limits</h3><p>Choose topics you never want to see, or want kept off-screen, and pick your storyteller: grim, wry, pulpy, cozy or lyrical. Want a passage told differently? Tell it again.</p></div>
     <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v12M8 21l4-6 4 6"/></svg><h3>Made for every player</h3><p>Play in English or Spanish. Text up to twice the size, an easy-reading font, high contrast, reduced motion and screen-reader labels throughout. Every outcome is shown in words, never by color alone.</p></div>
     <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg><h3>Deeds worth earning</h3><p>More than a hundred deeds to earn, each with its own medal of bronze, silver or gold, from your first roll to becoming a Legend.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 6h4M9 18h6"/><path d="M4 9v6M20 9v6"/></svg><h3>Made for your device</h3><p>On phones, foldables and tablets, the story, the voices and the 3D run on the device itself, using its processor, graphics chip and AI chip, at the best quality it can give. Big screens show the board and the story side by side. The pace stays steady, so long sessions stay smooth and cool.</p></div>
+    <div class="card wide"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 6h4M9 18h6"/><path d="M4 9v6M20 9v6"/></svg><h3>Made for your device</h3><p>On phones, foldables and tablets, the story, the voices and the 3D run on the device itself, using its processor, graphics chip and AI chip, at the best quality it can give. Big screens show the board and the story side by side. The pace stays steady, so long sessions stay smooth and cool.</p></div>
   </div>
 </section>
 
@@ -418,9 +584,10 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
   <p class="sub">And when a hero's story ends, the world goes on. If your hero falls, their grave stays on the map with their gear beside it, people remember the name, and a new hero begins in the same world, at a beginning of their own. Retire a hero with honor and they stay as a mentor for your next hero, or as the rival your next villain must face.</p>
 </section>
 
-<section>
+<section id="free">
   <div class="eyebrow">Free and Pro</div>
-  <h2>The whole adventure is free. Pro makes it bigger and more beautiful.</h2>
+  <h2>Play the whole game free. Pay once if you want more.</h2>
+  <p class="sub">The whole adventure is free. Pro makes it bigger and more beautiful.</p>
   <div class="tiers">
     <div class="tier">
       <h3>Free</h3>
@@ -453,6 +620,9 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
       </ul>
     </div>
   </div>
+  <p class="isnt">No subscription · no credits · no ads · nothing to cancel</p>
+  <p class="trialnote"><b>Try everything in Pro free for 7 days, starting whenever you choose.</b> When the 7 days end you go back to Free, and every story and hero stays yours. Nothing renews and nothing is charged. Pro is always one payment.</p>
+  <p class="fair"><b>Same game, same odds.</b> Free and Pro share the same Game Master, the same rules and the same dice. Pro never buys power, rerolls or luck. When 10 free turns are left today, a quiet line says so: never a pop-up.</p>
   <div class="together">
     <b>Playing with friends on Free.</b> Your table seats you and up to 2 friends. Friends never need Pro, and each friend adds turns for the table:
     <table class="turns"><tbody>
@@ -461,7 +631,6 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
       <tr><td>You and 2 friends</td><td>200 turns a day</td></tr>
     </tbody></table>
   </div>
-  <p class="trialnote">Start a free 7-day trial of the full Pro experience whenever you like.</p>
 </section>
 
 <section>
@@ -476,6 +645,57 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
   </div>
 </section>
 
+<section id="faq">
+  <div class="eyebrow">Questions</div>
+  <h2>Before you pull up a chair.</h2>
+  <div class="faq">
+    <details>
+      <summary>What does the AI do, and what does it never do?</summary>
+      <div><p>It tells the story and plays every character. It never rolls your dice or changes the rules: every hit, price, door and odds is decided by the game's own rules, and every roll is yours.</p></div>
+    </details>
+    <details>
+      <summary>Is there a subscription?</summary>
+      <div><p>No. QuestHold is free to play, with up to <b>100 turns a day</b> (150 with one friend at your table, 200 with two). Pro is a single purchase in your store, shown in your own currency, and it is yours for good.</p></div>
+    </details>
+    <details>
+      <summary>What happens after the free trial?</summary>
+      <div><p>You start the 7-day trial when you choose. When it ends, you go back to Free: every story and hero stays yours, free play goes on in one world, and the others stay saved and readable. Nothing renews and nothing is charged.</p></div>
+    </details>
+    <details>
+      <summary>How big is the download?</summary>
+      <div><p>The whole Game Master lives on your phone: the story, the voices, the memory and the 3D. With the app that takes <b>about 4.5 to 8.5 GB</b>, depending on your device, downloaded once. After that, the story needs no internet. Use Wi-Fi, and tell the Game Master the story you want while the rest arrives.</p></div>
+    </details>
+    <details>
+      <summary>Will it run on my phone?</summary>
+      <div><p><b>Android:</b> Android 8.0 or newer on a 64-bit phone or tablet with at least 6 GB of memory runs the Game Master itself.</p><p><b>iPhone and iPad:</b> at least 6 GB of memory, such as iPhone 12 Pro, 13 Pro, 14 or newer.</p><p>On an older phone? You can still join a friend's table and play your hero, with nothing to download.</p></div>
+    </details>
+    <details>
+      <summary>Do I need the internet?</summary>
+      <div><p>Only for the download and for store purchases. After that the story, the voices and the dice work with no signal, and friends at your table connect over your own Wi-Fi or hotspot.</p></div>
+    </details>
+    <details>
+      <summary>Do my friends need to buy it?</summary>
+      <div><p>No. Friends need QuestHold on their own phone or tablet, and they never need Pro or an AI download. Each friend at a Free table adds 50 turns for everyone.</p></div>
+    </details>
+    <details>
+      <summary>Which languages, and what age?</summary>
+      <div><p>Play in English or Spanish. QuestHold is for players 13 and older.</p></div>
+    </details>
+  </div>
+</section>
+
+<section id="get" class="finale">
+  <img src="img/feature.webp" srcset="img/feature_640.webp 640w, img/feature.webp 1024w" sizes="(max-width:900px) 92vw, 880px" width="1024" height="500" loading="lazy" alt="QuestHold AI, your offline AI Game Master: a candlelit table with an open book, a lantern and dice before an open door.">
+  <h2>Pull up a chair.</h2>
+  <p class="sub">Gather your friends, or play it all solo. Free to play, and Pro is one purchase, never a subscription.</p>
+  <div class="stores">
+      <a class="store live-only" href="https://play.google.com/store/apps/details?id=com.goodhopetechnologies.questhold_ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><small>Android phones and tablets</small><b>Google Play</b></span></a>
+      <a class="store live-only" href="https://apps.apple.com/app/id6828906529"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>iPhone and iPad</small><b>App Store</b></span></a>
+      <span class="store soon soon-only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><small>Coming soon to</small><b>Google Play</b></span></span>
+      <span class="store soon soon-only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>Coming soon to</small><b>the App Store</b></span></span>
+    </div>
+</section>
+
 <section id="support">
   <div class="eyebrow">Help and support</div>
   <h2>We read every message.</h2>
@@ -484,15 +704,24 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
   </div>
 </section>
 
+</main>
+
 <footer>
   <span class="mark">QuestHold AI</span>
   <p>&copy; 2026 Goodhope Technologies LLC. Help: support@goodhopetechnologies.com</p>
-  <div style="margin-top:14px; display:flex; gap:18px; font-size:14.5px;">
-    <a href="privacy.html" style="color:var(--gold); text-decoration:none;">Privacy Policy</a>
-    <a href="terms.html" style="color:var(--gold); text-decoration:none;">Terms of Use</a>
+  <div class="flinks">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="privacy_es.html" hreflang="es" lang="es">Política de privacidad</a>
+    <a href="terms_es.html" hreflang="es" lang="es">Términos de uso</a>
+    <a href="/">Goodhope Technologies</a>
   </div>
 </footer>
 
+</div>
+<div class="dock" aria-label="Get QuestHold AI">
+  <a class="live-only" href="https://play.google.com/store/apps/details?id=com.goodhopetechnologies.questhold_ai">Google Play</a>
+  <a class="live-only" href="https://apps.apple.com/app/id6828906529">App Store</a>
 </div>
 </body>
 </html>
