@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goodhope Technologies</title>
-<meta name="description" content="Goodhope Technologies makes QuestHold AI, a tabletop role-playing game for friends or solo with an AI Game Master on your phone or tablet, and Finderscope AI, an astronomy guide that works with no signal. Both are coming soon to Google Play and the App Store.">
+<meta name="description" content="Goodhope Technologies makes QuestHold AI, a tabletop role-playing game for friends or solo with an AI Game Master on your phone or tablet, and Finderscope AI, an astronomy guide that works with no signal.">
+<link rel="canonical" href="https://goodhopetechnologies.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goodhope Technologies">
+<meta property="og:url" content="https://goodhopetechnologies.com/">
+<meta property="og:title" content="Goodhope Technologies: QuestHold AI and Finderscope AI">
+<meta property="og:description" content="Games and apps whose AI runs on the phone in your hand. QuestHold AI: an AI Game Master for friends at one table, or solo, where you roll your own die.">
+<meta property="og:image" content="https://goodhopetechnologies.com/questhold/img/og_questhold.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuestHold AI, your offline AI Game Master: a candlelit table with an open book, a lantern and dice.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -35,6 +46,11 @@
   .qh .cta { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:28px; }
   .qh a.go { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border-radius:14px; background:var(--rust); color:#1d0f06; font-family:"Alegreya Sans",system-ui,sans-serif; font-weight:700; font-size:17px; text-decoration:none; }
   .qh a.go:hover, .qh a.go:focus-visible { background:var(--ember); outline:none; }
+  /* LAUNCH SWITCH: <body data-launch="soon"> shows "Coming soon"; data-launch="live" shows the store links. */
+  body[data-launch="soon"] .live-only { display:none !important; }
+  body[data-launch="live"] .soon-only { display:none !important; }
+  .qh a.store { display:inline-flex; align-items:center; min-height:48px; padding:0 18px; border-radius:14px; border:1px solid var(--gold); color:var(--gold); font-family:"Alegreya Sans",system-ui,sans-serif; font-weight:700; font-size:16px; text-decoration:none; }
+  .qh a.store:hover, .qh a.store:focus-visible { background:rgba(227,194,110,.14); outline:none; }
   .qh .soon { font-family:"Alegreya Sans",system-ui,sans-serif; font-size:14.5px; color:var(--qmuted); border:1px solid var(--line); border-radius:999px; padding:6px 14px; }
   .qh figure { margin:0; justify-self:center; max-width:300px; }
   .qh figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:26px; box-shadow:0 30px 70px rgba(0,0,0,.5); }
@@ -98,13 +114,13 @@
   footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
 </style>
 </head>
-<body>
+<body data-launch="soon">
 <header><div class="wrap"><div class="brand">Goodhope Technologies</div></div></header>
 
 <main class="wrap">
   <div class="qh" role="region" aria-label="QuestHold AI">
     <div>
-      <div class="kicker">Coming soon · Google Play and the App Store</div>
+      <div class="kicker"><span class="soon-only">Coming soon · Google Play and the App Store</span><span class="live-only">Out now · Google Play and the App Store</span></div>
       <h1>QuestHold AI</h1>
       <p class="tag">Gather your friends around one table, or play it all solo, with an AI Game Master on your phone or tablet.</p>
       <ul>
@@ -116,7 +132,9 @@
       </ul>
       <div class="cta">
         <a class="go" href="/questhold/">See QuestHold AI</a>
-        <span class="soon">Coming soon</span>
+        <span class="soon soon-only">Coming soon</span>
+        <a class="store live-only" href="https://play.google.com/store/apps/details?id=com.goodhopetechnologies.questhold_ai">Google Play</a>
+        <a class="store live-only" href="https://apps.apple.com/app/id6828906529">App Store</a>
       </div>
     </div>
     <div class="dice" role="img" aria-label="Three of QuestHold's 3D d20s, rendered by the app">

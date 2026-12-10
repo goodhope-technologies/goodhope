@@ -3,8 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>QuestHold AI</title>
+<title>QuestHold AI: a tabletop RPG with an AI Game Master on your phone</title>
 <meta name="description" content="QuestHold AI: gather your friends around one table, or play it all solo, with an AI Game Master on your phone or tablet. You roll your own D20. For Android phones and tablets, iPhone and iPad, from Goodhope Technologies LLC.">
+<link rel="canonical" href="https://goodhopetechnologies.com/questhold/">
+<meta name="theme-color" content="#14101C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goodhope Technologies">
+<meta property="og:url" content="https://goodhopetechnologies.com/questhold/">
+<meta property="og:title" content="QuestHold AI: an AI Game Master for your table, on your phone">
+<meta property="og:description" content="Gather your friends around one table, or play it all solo. The Game Master is on your phone, and every one of you rolls your own die. Pay once, no account, no ads.">
+<meta property="og:image" content="https://goodhopetechnologies.com/questhold/img/og_questhold.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuestHold AI, your offline AI Game Master: a candlelit table with an open book, a lantern and dice.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuestHold AI: an AI Game Master on your phone">
+<meta name="twitter:description" content="Friends at one table, or solo. You roll your own die. Pay once, no account, no ads.">
+<meta name="twitter:image" content="https://goodhopetechnologies.com/questhold/img/og_questhold.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon_48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -44,6 +61,22 @@ h1{font-family:var(--display);font-size:clamp(30px,6.4vw,70px);white-space:nowra
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .badge{border:1px solid var(--line);background:rgba(42,34,54,.7);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--sand)}
 .badge b{color:var(--gold);font-weight:700}
+
+/* LAUNCH SWITCH: <body data-launch="soon"> shows "Coming soon"; data-launch="live" shows the store links. */
+body[data-launch="soon"] .live-only{display:none!important}
+body[data-launch="live"] .soon-only{display:none!important}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.store{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px 8px 16px;border-radius:14px;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,#F6D27F,#E0A84E);border:1px solid rgba(255,230,166,.6);box-shadow:0 10px 30px rgba(224,120,74,.25)}
+.store:hover{background:linear-gradient(180deg,#FFE19B,#EDB65A)}
+.store:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+.store svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.store span{display:grid;line-height:1.15}
+.store small{font-size:12px;font-weight:500}
+.store b{font-size:19px;font-weight:700}
+.store.soon{background:rgba(42,34,54,.8);color:var(--sand);border-color:var(--line);box-shadow:none}
+.store.soon small{color:var(--muted)}
+.store.soon svg{stroke:var(--gold)}
+@media (max-width:560px){.store{flex:1 1 100%}}
 
 /* d20 */
 .die-wrap{display:grid;place-items:center}
@@ -216,7 +249,7 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
 @media (max-width:900px){.split,.band{grid-template-columns:1fr}.device{max-width:300px}}
 </style>
 </head>
-<body>
+<body data-launch="soon">
 <div class="wrap">
 
 <header class="hero">
@@ -233,6 +266,12 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
       <span class="badge"><b>Talk</b> and listen, or type</span>
       <span class="badge"><b>On your phone</b>, offline</span>
       <span class="badge"><b>Pay once</b>, no account, no ads</span>
+    </div>
+    <div class="stores">
+      <a class="store live-only" href="https://play.google.com/store/apps/details?id=com.goodhopetechnologies.questhold_ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><small>Android phones and tablets</small><b>Google Play</b></span></a>
+      <a class="store live-only" href="https://apps.apple.com/app/id6828906529"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>iPhone and iPad</small><b>App Store</b></span></a>
+      <span class="store soon soon-only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><small>Coming soon to</small><b>Google Play</b></span></span>
+      <span class="store soon soon-only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>Coming soon to</small><b>the App Store</b></span></span>
     </div>
   </div>
   <div class="dice-hero" role="img" aria-label="Three of QuestHold's 3D d20s: brass, crystal and lacquer, rendered by the app">
@@ -429,7 +468,7 @@ footer p{font-size:14px;color:var(--faint);max-width:70ch}
   <div class="eyebrow">The QuestHold promise</div>
   <h2>Yours, on your own device.</h2>
   <div class="promise">
-    <div class="pr"><b>On your phone</b><span>The Game Master runs on your own device. No account, and your stories stay on it unless you share them or report a passage.</span></div>
+    <div class="pr"><b>On your phone</b><span>The Game Master runs on your own device. No account, and your stories stay on it unless you share them, report a passage, or keep a copy with Cloud save in your own Google Play Games account or iCloud.</span></div>
     <div class="pr"><b>Pay once</b><span>Pro is a one-time unlock, never a subscription. No tokens, no meters, no waiting rooms.</span></div>
     <div class="pr"><b>Offline</b><span>After one download, it plays with no signal. On a plane, in a tent, underground.</span></div>
     <div class="pr"><b>No ads</b><span>No ads, no energy timers, no loot boxes, no pay-to-win. Just the story and the game.</span></div>
