@@ -84,13 +84,6 @@
   .studio p { font-size:1.12rem; color:var(--muted); max-width: 38em; margin:0; }
   h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); margin:0 0 20px; font-weight:600; }
   section { padding: 44px 0; border-top:1px solid var(--rule); margin-top:36px; }
-  .tools { list-style:none; padding:0; margin:0; display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 28px; }
-  @media (max-width: 620px) { .tools { grid-template-columns: 1fr; } }
-  .tools a { display:block; padding:10px 0; color:inherit; text-decoration:none; border-bottom:1px solid var(--rule); }
-  .tools a:hover b, .tools a:focus-visible b { color:var(--accent); }
-  .tools b { font-weight:600; }
-  .tools span { color:var(--muted); font-size:.95rem; }
-  .intro { color:var(--muted); max-width:40em; margin:-8px 0 18px; font-size:.95rem; }
   .principles { list-style:none; padding:0; margin:0; display:grid; gap:18px; max-width: 42em; }
   .principles strong { display:block; font-weight:600; }
   .principles span { color:var(--muted); }
@@ -152,20 +145,9 @@
   </div>
 
   <section>
-    <h2>Also from Goodhope</h2>
-    <p class="intro">Small, free, open-source tools for software teams and app makers. Each runs on your own computer and uses Claude to do the thinking.</p>
-    <ul class="tools">
-      <li><a href="/hindsight/"><b>Hindsight</b> <span>· pull request reviews that learn from past mistakes</span></a></li>
-      <li><a href="/blindspot/"><b>Blindspot</b> <span>· the risky code no test covers</span></a></li>
-      <li><a href="/shipnotes/"><b>Shipnotes</b> <span>· release notes from your pull requests</span></a></li>
-      <li><a href="/earshot/"><b>Earshot</b> <span>· app store reviews sorted, replies drafted</span></a></li>
-    </ul>
-  </section>
-
-  <section>
     <h2>How we build</h2>
     <ul class="principles">
-      <li><strong>Private by default</strong><span>Our games and apps run their AI on your device, so your stories and data stay there. Our Claude-powered tools have no server of ours: they send only what Claude needs straight to Anthropic, using your own key.</span></li>
+      <li><strong>Private by default</strong><span>Our games and apps run their AI on your device, so your stories and data stay there.</span></li>
       <li><strong>Offline where it counts</strong><span>Our mobile games and apps keep working without a signal.</span></li>
       <li><strong>You stay in control</strong><span>Nothing is posted, shared or published until you choose to.</span></li>
       <li><strong>Made for players</strong><span>No energy timers, no loot boxes, no pay-to-win.</span></li>
