@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Goodhope Technologies</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131816" media="(prefers-color-scheme: dark)">
 <style>
   :root { --bg:#f7f5f0; --ink:#1c2321; --muted:#5d6763; --accent:#1f6f5c; --rule:#d9d5cb; }
   @media (prefers-color-scheme: dark) {
@@ -13,7 +19,9 @@
   body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
   header { padding: 24px 0; }
-  .brand { font-family: Georgia, "Iowan Old Style", serif; font-size: 1.1rem; letter-spacing: .01em; color:inherit; text-decoration:none; }
+  .brand { display:inline-block; line-height:0; border-radius:6px; }
+  .brand img { display:block; height:40px; width:auto; }
+  .brand:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
   main { padding: 48px 0 64px; }
   h1 { font-size: clamp(26px, 4vw, 38px); line-height:1.15; margin:0 0 12px; font-weight:600; }
   p { color:var(--muted); max-width: 38em; margin:0 0 24px; font-size:1.08rem; }
@@ -24,7 +32,7 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/">Goodhope Technologies</a></div></header>
+<header><div class="wrap"><a class="brand" href="/"><picture><source srcset="/img/brand/goodhope-logo-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="/img/brand/goodhope-logo-on-light.svg" width="189" height="40" alt="Goodhope Technologies home"></picture></a></div></header>
 
 <main class="wrap">
   <h1>This page isn't here</h1>
