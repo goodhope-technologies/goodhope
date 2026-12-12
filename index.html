@@ -36,6 +36,16 @@
   .brand { display:inline-block; line-height:0; }
   .brand img { display:block; height:40px; width:auto; }
 
+  /* The turtle: links to the story of the logo */
+  .why { display:inline-flex; align-items:center; gap:16px; margin-top:22px; padding:10px 18px 10px 10px; min-height:48px;
+         border:1px solid var(--rule); border-radius:999px; background:var(--panel); color:var(--accent); text-decoration:none; }
+  .why picture { display:block; line-height:0; flex:none; }
+  .why img { display:block; width:52px; height:auto; }
+  .why b { display:block; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+  .why small { display:block; color:var(--muted); font-size:.92rem; }
+  .why:hover { border-color:var(--accent); }
+  .why:hover b { text-decoration-thickness:2px; }
+  .why:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 
   /* QuestHold: always candlelit, whatever the visitor's theme */
   .qh { --night:#14101C; --dusk:#1E1828; --line:#3D3249; --sand:#F1E3C8; --qmuted:#BFAE96; --rust:#E0784A; --ember:#F0A24E; --gold:#E3C26E;
@@ -160,6 +170,10 @@
 
   <div class="studio">
     <p>Goodhope Technologies is an independent software studio. We make games and apps whose AI runs on the device in your hand, so they stay private and keep working without a signal.</p>
+    <a class="why" href="/our-logo/">
+      <picture><source srcset="/img/brand/goodhope-mark-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="/img/brand/goodhope-mark-on-light.svg" width="52" height="47" alt=""></picture>
+      <span><b>Why a sea turtle carrying the sun?</b><small>The story behind our logo</small></span>
+    </a>
   </div>
 
   <section>
