@@ -45,7 +45,9 @@
   ul.reasons li { font-size:1.06rem; padding:14px 18px; background:var(--panel); border-radius:14px; }
   ul.reasons strong { display:block; color:var(--accent); font-weight:600; }
   nav.next { margin-top:36px; display:flex; flex-wrap:wrap; gap:12px; }
-  nav.next a { display:inline-flex; align-items:center; min-height:48px; padding:0 20px; border:1px solid var(--rule); border-radius:999px; color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+  nav.next a { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 20px; border:1px solid var(--rule); border-radius:999px; color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+  nav.next a.app { padding-left:6px; }
+  nav.next a.app img { width:36px; height:36px; border-radius:9px; flex:none; box-shadow:0 1px 2px rgba(0,0,0,.18); }
   nav.next a:hover { border-color:var(--accent); text-decoration-thickness:2px; }
   nav.next a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
   footer { border-top:1px solid var(--rule); padding:24px 0 40px; font-size:.85rem; color:var(--muted); }
@@ -82,8 +84,8 @@
     <p>So that's our turtle. It finds its way without a signal, carries its home wherever it goes, and keeps a little sun inside. We hope our games and apps feel just like that in your hand.</p>
 
     <nav class="next" aria-label="More from Goodhope">
-      <a href="/questhold/">See QuestHold AI</a>
-      <a href="/finderscope/">See Finderscope AI</a>
+      <a class="app" href="/questhold/"><img src="/img/apps/questhold-icon.webp" width="36" height="36" alt="">See QuestHold AI</a>
+      <a class="app" href="/finderscope/"><img src="/finderscope/img/icon.webp" width="36" height="36" alt="">See Finderscope AI</a>
       <a href="/">Back to the home page</a>
     </nav>
   </article>
